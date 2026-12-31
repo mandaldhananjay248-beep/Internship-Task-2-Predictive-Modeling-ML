@@ -1,0 +1,32 @@
+# Python environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Editor and operating-system files
+.DS_Store
+.vscode/
+
+# Environment files, private keys, and local credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Notebook checkpoints and tool caches
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and temporary files
+logs/
+*.tmp
+*.temp
+*.log
+tmp/
+temp/

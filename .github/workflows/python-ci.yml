@@ -1,0 +1,82 @@
+name: Python CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: python -m py_compile run_analysis.py
+
+      - name: Run analysis
+        run: python run_analysis.py
+
+      - name: Verify generated outputs and load saved model
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          import joblib
+          import pandas as pd
+
+          expected_files = [
+              "data/breast_cancer_wisconsin.csv",
+              "outputs/figures/class_distribution.png",
+              "outputs/figures/correlation_heatmap.png",
+              "outputs/figures/model_comparison.png",
+              "outputs/figures/confusion_matrices.png",
+              "outputs/figures/roc_curves.png",
+              "outputs/figures/feature_importance.png",
+              "outputs/results/classification_reports.txt",
+              "outputs/results/class_distribution.csv",
+              "outputs/results/data_quality_summary.csv",
+              "outputs/results/missing_values_by_column.csv",
+              "outputs/results/model_comparison.csv",
+              "outputs/results/summary.json",
+              "outputs/results/summary.txt",
+              "models/best_model.joblib",
+              "models/best_model_metadata.json",
+          ]
+          missing_files = [name for name in expected_files if not Path(name).is_file()]
+          assert not missing_files, f"Missing generated files: {missing_files}"
+
+          dataset = pd.read_csv("data/breast_cancer_wisconsin.csv")
+          metrics = pd.read_csv("outputs/results/model_comparison.csv")
+          summary = json.loads(Path("outputs/results/summary.json").read_text())
+          model = joblib.load("models/best_model.joblib")
+          features = dataset.drop(columns="diagnosis")
+
+          assert dataset.shape == (569, 31)
+          assert set(metrics["model"]) == {
+              "Logistic Regression",
+              "Decision Tree",
+              "Random Forest",
+          }
+          assert len(model.predict(features.iloc[:3])) == 3
+          assert summary["split"]["stratified"] is True
+          print(f"Verified {len(expected_files)} generated files and model predictions.")
+          PY

@@ -1,0 +1,55 @@
+{
+  "dataset": "Breast Cancer Wisconsin (Diagnostic), scikit-learn",
+  "rows": 569,
+  "features": 30,
+  "missing_cells": 0,
+  "duplicate_feature_rows": 0,
+  "duplicate_full_rows": 0,
+  "class_counts": {
+    "Malignant": 212,
+    "Benign": 357
+  },
+  "split": {
+    "train_rows": 455,
+    "test_rows": 114,
+    "test_fraction": 0.20035149384885764,
+    "stratified": true,
+    "random_state": 42
+  },
+  "positive_class_for_precision_recall_roc_auc": "Malignant",
+  "selection_rule": "Highest malignant recall, then highest ROC-AUC",
+  "selected_model": "Logistic Regression",
+  "selected_model_metrics": {
+    "accuracy": 0.9824561403508771,
+    "precision": 0.9761904761904762,
+    "recall": 0.9761904761904762,
+    "f1_score": 0.9761904761904762,
+    "roc_auc": 0.9953703703703705
+  },
+  "all_model_metrics": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.9824561403508771,
+      "precision": 0.9761904761904762,
+      "recall": 0.9761904761904762,
+      "f1_score": 0.9761904761904762,
+      "roc_auc": 0.9953703703703705
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.9122807017543859,
+      "precision": 0.8478260869565217,
+      "recall": 0.9285714285714286,
+      "f1_score": 0.8863636363636364,
+      "roc_auc": 0.9156746031746031
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9473684210526315,
+      "precision": 0.9285714285714286,
+      "recall": 0.9285714285714286,
+      "f1_score": 0.9285714285714286,
+      "roc_auc": 0.9937169312169312
+    }
+  ]
+}

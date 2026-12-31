@@ -1,0 +1,23 @@
+BREAST CANCER WISCONSIN — MODELING SUMMARY
+
+Educational-use-only medical disclaimer: This project is for learning and demonstration only. It is not a medical device, does not provide medical advice, and must not be used to diagnose, treat, or guide decisions about any person's health. Consult a qualified healthcare professional.
+
+Dataset rows: 569
+Features: 30
+Missing cells: 0
+Duplicate feature rows: 0
+Duplicate full rows: 0
+Class counts: {'Malignant': 212, 'Benign': 357}
+Stratified split: 455 train / 114 test (random_state=42)
+Positive class for precision, recall, F1, and ROC-AUC: Malignant
+Selection rule: highest malignant recall, then highest ROC-AUC
+Selected model: Logistic Regression
+
+Test-set metrics:
+  accuracy: 0.9825
+  precision: 0.9762
+  recall: 0.9762
+  f1_score: 0.9762
+  roc_auc: 0.9954
+
+Metrics and model selection use the held-out test set for this educational demonstration; results are not clinical evidence.
